@@ -1,6 +1,28 @@
 ---
 name: ldm-inbox-check-mcp
 description: Use the paid LDM Inbox Check MCP server to run real inbox-placement tests before OpenClaw agents send cold email or bulk outbound.
+version: 1.0.0
+metadata:
+  openclaw:
+    requires:
+      env:
+        - INBOX_CHECK_API_KEY
+      bins:
+        - npx
+    primaryEnv: INBOX_CHECK_API_KEY
+    envVars:
+      - name: INBOX_CHECK_API_KEY
+        required: true
+        description: Bearer API key for Inbox Check service. Starts with icp_live_.
+      - name: INBOX_CHECK_BASE_URL
+        required: false
+        description: Optional base URL override. Defaults to https://check.live-direct-marketing.online.
+    install:
+      - kind: node
+        package: ldm-inbox-check-mcp
+        bins: [ldm-inbox-check-mcp]
+    emoji: "\U0001F4EC"
+    homepage: https://github.com/live-direct-marketing/ldm-openclaw-inbox-mcp-skill
 ---
 
 # LDM Inbox Check MCP
