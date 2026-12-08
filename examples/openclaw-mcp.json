@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "ldm-inbox-check-mcp@1.1.2"
+        "ldm-inbox-check-mcp@1.1.3"
       ],
       "env": {
         "INBOX_CHECK_API_KEY": "<configured private key>"
