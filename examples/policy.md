@@ -1,6 +1,6 @@
 # OpenClaw Policy
 
-Use this policy for outbound agents:
+Use this policy with the [pinned local config](openclaw-mcp.json) for `ldm-inbox-check-mcp@1.1.2`:
 
 ```text
 Before sending or scheduling any bulk outbound campaign, use the inbox-check MCP server.

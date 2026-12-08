@@ -1,7 +1,7 @@
 ---
 name: ldm-inbox-check-mcp
 description: Free inbox placement testing for OpenClaw agents. Read web reports, track detected messages for up to 24 hours and request supported webmail screenshots. Local MCP uses a free account key.
-version: 1.0.2
+version: 1.1.2
 metadata:
   openclaw:
     requires:
@@ -19,7 +19,7 @@ metadata:
         description: Optional base URL override. Defaults to https://check.live-direct-marketing.online.
     install:
       - kind: node
-        package: ldm-inbox-check-mcp@1.0.0
+        package: ldm-inbox-check-mcp@1.1.2
         bins: [ldm-inbox-check-mcp]
     emoji: "\U0001F4EC"
     homepage: https://github.com/live-direct-marketing/ldm-openclaw-inbox-mcp-skill
@@ -33,14 +33,14 @@ If the user simply wants a free test without an account or key, use the separate
 
 ## Managed local setup
 
-Use the verified tool names below with `ldm-inbox-check-mcp@1.0.0`. Supply `INBOX_CHECK_API_KEY` through your client's private configuration or secret manager. The value in this example is a placeholder, not a key.
+Use the verified tool names below with `ldm-inbox-check-mcp@1.1.2`. Supply `INBOX_CHECK_API_KEY` through your client's private configuration or secret manager. The value in this example is a placeholder, not a key.
 
 ```json
 {
   "mcpServers": {
     "inbox-check": {
       "command": "npx",
-      "args": ["-y", "ldm-inbox-check-mcp@1.0.0"],
+      "args": ["-y", "ldm-inbox-check-mcp@1.1.2"],
       "env": {
         "INBOX_CHECK_API_KEY": "<configured private key>"
       }
@@ -55,7 +55,7 @@ The optional `INBOX_CHECK_BASE_URL` override is for a trusted self-hosted servic
 
 1. If the user already has a managed test token, call `tests_get({"token":"SAVED_TEST_TOKEN"})` first. Do not start another test just to retrieve a result.
 2. Before a new test, call `me_get({})` to check the key, available providers and remaining quota. Proceed only when the user requested a new check and is ready to test the draft.
-3. Call `tests_create` once for a manual multi-provider test. Supply the desired providers allowed by this key, for example `{"providers":["gmail","outlook"]}`. Version 1.0.0 does not describe the manual create fields in its tool schema. Consult the current [OpenAPI document](https://check.live-direct-marketing.online/api/openapi.json) before relying on additional fields. Do not substitute `inbox_check_create` in 1.0.0: it points to single-seed auto mode.
+3. Call `tests_create` once for a manual multi-provider test. Supply the desired providers allowed by this key, for example `{"providers":["gmail","outlook"]}`. The `tests_create` schema includes `providers`. The legacy name `inbox_check_create` is a manual alias. Use `tests_auto_create` with `recipient_email` only if you want the service to choose one provider. See the [OpenAPI document](https://check.live-direct-marketing.online/api/openapi.json) for other fields.
 4. Save the returned token, test addresses and report URL privately. Creating the test does not send mail. Explain that the returned addresses belong to external test mailboxes. Send a draft only when the user has authorized sharing that content with those recipients. If it contains customer data or private links, use an approved test copy. Send the approved draft from the user's authorized sender, or give the addresses to the user to send. Preserve any address suffixes.
 5. Poll `tests_get` for the same token. Report measured Inbox, Spam or other folder results by provider, the available SPF/DKIM/DMARC evidence, and which copies were not observed or could not be checked. Screenshots require both an eligible key and provider availability. Mark partial results as partial. On 429 use the indicated retry time. If create times out with unknown outcome, do not replay it automatically.
 
