@@ -8,17 +8,17 @@ Use this OpenClaw skill to check which mailbox folder received your draft. Open 
 
 | What you need | Where to start |
 | --- | --- |
-| Managed testing in OpenClaw with your existing account and key | [Published OpenClaw skill on ClawHub](https://clawhub.ai/live-direct-marketing/skills/ldm-openclaw-inbox-mcp-skill) and the pinned local setup below |
+| Managed testing in OpenClaw with your existing account and key | [Published OpenClaw skill on ClawHub](https://clawhub.ai/live-direct-marketing/skills/ldm-openclaw-inbox-mcp-skill) and the local setup below |
 | A free test without an Inbox Check account, key or local package | [Guest Remote MCP](https://check.live-direct-marketing.online/docs/mcp#guest-integration) or the [downloadable guest skill](https://check.live-direct-marketing.online/skills/inbox-placement/SKILL.md) |
 
-## Configure local stdio for this skill
+## Connect a local client to the current npm release
 
 ```json
 {
   "mcpServers": {
     "inbox-check": {
       "command": "npx",
-      "args": ["-y", "ldm-inbox-check-mcp@1.0.0"],
+      "args": ["-y", "ldm-inbox-check-mcp"],
       "env": {
         "INBOX_CHECK_API_KEY": "<configured private key>"
       }
@@ -27,7 +27,7 @@ Use this OpenClaw skill to check which mailbox folder received your draft. Open 
 }
 ```
 
-Keep your key in your client's private settings. Use `me_get` to check the key and `tests_create` for a new manual test. Send the approved draft from your usual sender to every returned test address. Use `tests_get` with the same token or open the web report. For an existing token, read the result without creating a new test. Creating a test does not send your campaign.
+Keep your key in your client's private settings. Use `me_get` to check the key and `tests_create` for a new manual test. The returned addresses belong to external test mailboxes. Use a draft approved for sharing with them. If it contains customer data or private links, use a test copy or confirm permission before sending. Use `tests_get` with the same token or open the web report. For an existing token, read the result without creating a new test. Creating a test does not send your campaign.
 
 See [SKILL.md](SKILL.md) for the full workflow and [Inbox Check API docs](https://check.live-direct-marketing.online/docs?lang=en) for current request fields and limits.
 

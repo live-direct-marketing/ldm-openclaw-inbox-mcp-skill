@@ -7,7 +7,7 @@ Before sending or scheduling any bulk outbound campaign, use the inbox-check MCP
 
 First call me_get to inspect quota and allowed providers.
 Then call tests_create for the target providers.
-Send the exact final message to all returned seed addresses.
+The seed addresses are external test mailboxes. Confirm the draft is approved for sharing with those recipients. If it contains customer data or private links, use an approved test copy. Send the approved copy to all returned seed addresses.
 Call tests_get until results are done.
 
 If inbox placement is below 70%, or Gmail/Outlook lands in Spam/Junk, do not send the campaign.
