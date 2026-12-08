@@ -1,13 +1,15 @@
-# LDM Inbox Check MCP Skill for OpenClaw
+# Inbox placement testing for OpenClaw
 
-Use this OpenClaw skill to run a managed inbox-placement preflight on a real draft. Send the approved draft from your usual sender to the test addresses, then read the measured folder at each provider and available SPF, DKIM and DMARC results. The test only measures the copies the service can observe.
+Use this OpenClaw skill to check where a real campaign draft lands before sending it to your audience. It uses a free API key from your Inbox Check account and runs the managed MCP client locally. Each successfully created test uses one check from your key's quota.
+
+[Read the Inbox Check MCP setup guide](https://check.live-direct-marketing.online/docs/mcp?utm_source=github&utm_medium=referral&utm_campaign=inbox_placement&utm_content=openclaw_readme)
 
 ## Choose a connection
 
-| What you need | Connection |
+| What you need | Where to start |
 | --- | --- |
-| A free test without an Inbox Check account or key | [Guest Remote MCP](https://check.live-direct-marketing.online/docs/mcp#guest-integration) over Streamable HTTP. No npm package is required. |
-| This OpenClaw workflow with an existing key and managed quota | Local `stdio` package `ldm-inbox-check-mcp@1.0.0`. Each successfully created test uses one check from your key's quota. |
+| Managed testing in OpenClaw with your existing account and key | [Published OpenClaw skill on ClawHub](https://clawhub.ai/live-direct-marketing/skills/ldm-openclaw-inbox-mcp-skill) and the pinned local setup below |
+| A free test without an Inbox Check account, key or local package | [Guest Remote MCP](https://check.live-direct-marketing.online/docs/mcp#guest-integration) or the [downloadable guest skill](https://check.live-direct-marketing.online/skills/inbox-placement/SKILL.md) |
 
 ## Configure local stdio for this skill
 
@@ -25,4 +27,17 @@ Use this OpenClaw skill to run a managed inbox-placement preflight on a real dra
 }
 ```
 
-Keep your real key in your client's private setup. Use `me_get` to check the key first, `tests_create` for a new manual test and `tests_get` to read the saved token. This setup does not send your campaign. See [SKILL.md](SKILL.md) for the full workflow and [Inbox Check API docs](https://check.live-direct-marketing.online/docs?lang=en) for the current request fields and limits.
+Keep your key in your client's private settings. Use `me_get` to check the key and `tests_create` for a new manual test. Send the approved draft from your usual sender to every returned test address. Use `tests_get` with the same token or open the web report. For an existing token, read the result without creating a new test. Creating a test does not send your campaign.
+
+See [SKILL.md](SKILL.md) for the full workflow and [Inbox Check API docs](https://check.live-direct-marketing.online/docs?lang=en) for current request fields and limits.
+
+## What you can see
+
+- **Web report by provider.** See the measured folder and available SPF, DKIM and DMARC results for each received copy.
+- **Real webmail screenshots.** In the browser test, request a screenshot of the real mailbox interface on supported providers when capture is available. Managed screenshot requests also depend on your key's access. Guest MCP has no screenshot tool. [Screenshot methodology](https://check.live-direct-marketing.online/docs/methodology?lang=en#webmail-methodology)
+- **The same copy for up to 24 hours.** Hourly checks are scheduled from first confirmed detection of each eligible external copy, without resending the email. The report shows folder changes and leaves gaps when a check cannot confirm placement. [Placement history](https://check.live-direct-marketing.online/docs/methodology?lang=en#placement-history)
+- **Rotating test addresses.** New ordinary tests pick the least-used eligible test mailbox at each available provider. If only one is available, it can repeat. A permanent test-address link intentionally reuses the same set.
+
+## Check a sending domain
+
+Run a [free one-time check of DNS, mail and website status](https://check.live-direct-marketing.online/domain-monitoring?lang=en). To monitor changes separately from the inbox test, set up domain monitoring and confirm your email. The default schedule checks about every six hours.
