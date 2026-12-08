@@ -1,7 +1,7 @@
 ---
 name: ldm-inbox-check-mcp
-description: Run real inbox-placement preflight in OpenClaw using the managed LDM Inbox Check MCP package and an existing API key.
-version: 1.0.1
+description: Free inbox placement testing for OpenClaw agents. Read web reports, track detected messages for up to 24 hours and request supported webmail screenshots. Local MCP uses a free account key.
+version: 1.0.2
 metadata:
   openclaw:
     requires:
@@ -58,6 +58,12 @@ The optional `INBOX_CHECK_BASE_URL` override is for a trusted self-hosted servic
 3. Call `tests_create` once for a manual multi-provider test. Supply the desired providers allowed by this key, for example `{"providers":["gmail","outlook"]}`. Version 1.0.0 does not describe the manual create fields in its tool schema. Consult the current [OpenAPI document](https://check.live-direct-marketing.online/api/openapi.json) before relying on additional fields. Do not substitute `inbox_check_create` in 1.0.0: it points to single-seed auto mode.
 4. Save the returned token, test addresses and report URL privately. Creating the test does not send mail. Use the user's already authorized sender to send the exact approved message to every returned address, or give all addresses to the user to send. Preserve any address suffixes.
 5. Poll `tests_get` for the same token. Report measured Inbox, Spam or other folder results by provider, the available SPF/DKIM/DMARC evidence, and which copies were not observed or could not be checked. Screenshots require both an eligible key and provider availability. Mark partial results as partial. On 429 use the indicated retry time. If create times out with unknown outcome, do not replay it automatically.
+
+## Read the web report
+
+Open the returned report URL to see where each detected copy landed. Inbox Check observes a detected external copy for up to 24 hours from its first confirmed placement. Report gaps as unknown. The web report is available for seven days from test creation.
+
+For a new test, the service favors eligible seed mailboxes used least in the preceding 24 hours. An address can repeat. A permanent link keeps its assigned seed set while active. Webmail screenshots show the provider interface when the mailbox supports capture and the request can be served. For separate domain, DNS and website monitoring, use [monitoring](https://check.live-direct-marketing.online/monitoring). Read the [placement methodology](https://check.live-direct-marketing.online/docs/methodology?lang=en#placement-history) for the observation rules.
 
 ## Report the decision
 
