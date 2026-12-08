@@ -1,6 +1,6 @@
 # Inbox placement testing for OpenClaw
 
-Use this OpenClaw skill to check where a real campaign draft lands before sending it to your audience. It uses a free API key from your Inbox Check account and runs the managed MCP client locally. Each successfully created test uses one check from your key's quota.
+Use this OpenClaw skill to check which mailbox folder received your draft. Open the web report for results by provider, follow detected copies for up to 24 hours, and request real webmail screenshots when your key and provider support them. The local MCP client uses a free account key. Each test you create counts against its quota.
 
 [Read the Inbox Check MCP setup guide](https://check.live-direct-marketing.online/docs/mcp?utm_source=github&utm_medium=referral&utm_campaign=inbox_placement&utm_content=openclaw_readme)
 
@@ -33,10 +33,10 @@ See [SKILL.md](SKILL.md) for the full workflow and [Inbox Check API docs](https:
 
 ## What you can see
 
-- **Web report by provider.** See the measured folder and available SPF, DKIM and DMARC results for each received copy.
+- **Web report by provider.** See the measured folder and available SPF, DKIM and DMARC results for each received copy. The private report link is available for seven days from test creation.
 - **Real webmail screenshots.** In the browser test, request a screenshot of the real mailbox interface on supported providers when capture is available. Managed screenshot requests also depend on your key's access. Guest MCP has no screenshot tool. [Screenshot methodology](https://check.live-direct-marketing.online/docs/methodology?lang=en#webmail-methodology)
 - **The same copy for up to 24 hours.** Hourly checks are scheduled from first confirmed detection of each eligible external copy, without resending the email. The report shows folder changes and leaves gaps when a check cannot confirm placement. [Placement history](https://check.live-direct-marketing.online/docs/methodology?lang=en#placement-history)
-- **Rotating test addresses.** New ordinary tests pick the least-used eligible test mailbox at each available provider. If only one is available, it can repeat. A permanent test-address link intentionally reuses the same set.
+- **Rotating test addresses.** For a new test, Inbox Check selects one eligible address per available provider, favoring mailboxes assigned least often in the previous 24 hours. A single eligible mailbox can repeat. A permanent test-address link keeps its set while those mailboxes remain active.
 
 ## Check a sending domain
 
